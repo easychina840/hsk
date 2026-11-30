@@ -190,7 +190,7 @@
   }
   .msgbox .h{font-size:12.5px;font-weight:900;color:#a9885f;letter-spacing:.04em}
   .msgbox textarea{
-    margin-top:8px;width:100%;min-height:206px;resize:vertical;
+    margin-top:8px;width:100%;min-height:252px;resize:vertical;
     font-family:var(--base);font-size:14px;line-height:1.62;color:#3d2f25;
     background:#fff;border:1px solid #ecd9c7;border-radius:10px;padding:11px 12px;
   }
@@ -531,7 +531,7 @@
     lines.push('안녕하세요, EasyChina 1:1 Zoom 수업 상담 문의드립니다.');
     lines.push('1분 레벨테스트 결과 \'' + cls.name + '\'을 추천받았어요.');
     answers.forEach(function(a, qi){
-      var lab = ['목적','경험','한자·병음','문장 읽기','원하는 속도'][qi];
+      var lab = ['목적','경험','한자/병음','문장 읽기','원하는 속도'][qi];
       lines.push('· ' + lab + ': ' + QS[qi].opts[a].label);
     });
     lines.push('가능한 수업 시간과 수강료를 알고 싶습니다. 감사합니다.');
@@ -559,7 +559,7 @@
     ans.innerHTML = '';
     answers.forEach(function(a, qi){
       var li = document.createElement('li');
-      var lab = ['목적','경험','한자·병음','문장 읽기','속도'][qi];
+      var lab = ['목적','경험','한자/병음','문장 읽기','속도'][qi];
       li.innerHTML = '<span>' + lab + '</span>';
       li.appendChild(document.createTextNode(QS[qi].opts[a].label));
       ans.appendChild(li);
