@@ -566,8 +566,15 @@
     });
 
     $('msgText').value = buildMessage(cls, key);
+    autoGrowMsg();
     $('progWrap').style.display = 'none';
     show(resultEl);
+  }
+
+  function autoGrowMsg(){
+    var ta = $('msgText');
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 8) + 'px';
   }
 
   // ── 복사 ──
