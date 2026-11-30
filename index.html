@@ -118,6 +118,30 @@
     line-height:1.65;
   }
   .tip b{color:var(--ink)}
+  /* ── Zoom 수업 · 레벨테스트 연결 (2026-11-30) ── */
+  .course{
+    margin-top:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:13px 13px 11px;box-shadow:var(--shadow);
+  }
+  .course .cap{
+    font-size:12px;font-weight:800;color:var(--ink-soft);
+    letter-spacing:.02em;padding:0 3px 9px;
+  }
+  .course ul{display:flex;flex-direction:column;gap:8px}
+  .course li a{
+    display:flex;align-items:center;gap:11px;
+    text-decoration:none;color:var(--ink);
+    background:#fffaf4;border:1px solid #f1e2d3;border-radius:14px;
+    padding:11px 12px;
+  }
+  .course li a:active{background:#fff3e8}
+  .course .ci{font-size:19px;line-height:1;flex:0 0 auto}
+  .course .ct{flex:1;min-width:0}
+  .course .cn{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .course .cm{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4}
+  .course .ca{color:#c9b4a3;font-size:16px;font-weight:700;flex:0 0 auto}
+
   .foot{
     margin-top:22px;
     text-align:center;
@@ -258,6 +282,32 @@
 
   <div class="tip">
     📲 <b>카톡에서 열리지 않을 땐</b> 오른쪽 아래 <b>⋯</b> → <b>Safari로 열기</b>를 눌러 주세요.
+  </div>
+
+  <div class="course">
+    <div class="cap">🎓 중국어를 제대로 배우고 싶다면</div>
+    <ul>
+      <li>
+        <a href="./leveltest.html">
+          <span class="ci">🎯</span>
+          <span class="ct">
+            <span class="cn">1분 중국어 레벨테스트</span>
+            <span class="cm">5문항으로 내게 맞는 반 찾기</span>
+          </span>
+          <span class="ca">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="./zoom.html">
+          <span class="ci">💻</span>
+          <span class="ct">
+            <span class="cn">유지현 강사 1:1 Zoom 수업</span>
+            <span class="cm">전 과정 개인 맞춤 · 카톡 무료 상담</span>
+          </span>
+          <span class="ca">›</span>
+        </a>
+      </li>
+    </ul>
   </div>
 
   <div class="foot">
