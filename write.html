@@ -39,7 +39,8 @@
   }
   .app{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
   h1,h2,h3,p,ul,li{margin:0;padding:0}
-  .cn{font-family:"EC Noto SC 800","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:800;letter-spacing:0;white-space:nowrap}
+  /* 书写 같은 중국어 간체는 한글 폰트 fallback에서 굵기가 빠지므로 전용 굵은 글꼴을 지정 */
+  .cnb{font-family:"EC Noto SC 800","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:800;letter-spacing:0;white-space:nowrap}
   ul{list-style:none}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
   input{font-family:inherit}
@@ -265,7 +266,7 @@
     <div class="brand">
       <div class="dot"></div>
       <div>
-        <h1>EasyChina · HSK 3.0 서사한자(<span class="cn">书写</span>)</h1>
+        <h1>EasyChina · HSK 3.0 서사한자(<span class="cnb">书写</span>)</h1>
         <div class="sub">1~9급 완전체 1,200자 · 7~9급 500자 추가</div>
       </div>
     </div>
@@ -347,7 +348,7 @@
     </section>
   </main>
 
-  <p class="tiny note">출처: 《HSK 考试大纲》(2025년 11월 발표 · 2026년 7월 시행) 공식 <b class="cn">书写字</b> 목록 — HSK(1~2급) 100자 + HSK(3급) 150자 + HSK(4급) 150자 + HSK(5급) 150자 + HSK(6급) 150자 + HSK(7~9급) 500자 = 1,200자. 병음은 단어장 매뉴얼 규칙(경성·성조 변화)을 따랐고, 획수는 Unicode Unihan(IRG) 기준입니다. 완료 표시는 이 기기 브라우저에만 저장됩니다.</p>
+  <p class="tiny note">출처: 《HSK 考试大纲》(2025년 11월 발표 · 2026년 7월 시행) 공식 <b class="cnb">书写字</b> 목록 — HSK(1~2급) 100자 + HSK(3급) 150자 + HSK(4급) 150자 + HSK(5급) 150자 + HSK(6급) 150자 + HSK(7~9급) 500자 = 1,200자. 병음은 단어장 매뉴얼 규칙(경성·성조 변화)을 따랐고, 획수는 Unicode Unihan(IRG) 기준입니다. 완료 표시는 이 기기 브라우저에만 저장됩니다.</p>
   <footer class="sig">
     <img src="assets/logo.jpg" alt="EasyChina 판다 로고" width="30" height="30" loading="lazy">
     <span><b>EasyChina</b> by 유지현나라</span>

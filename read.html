@@ -21,7 +21,8 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  .cn{font-family:"EC Noto SC 800","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:800;letter-spacing:0;white-space:nowrap}
+  /* 书写 같은 중국어 간체는 한글 폰트 fallback에서 굵기가 빠지므로 전용 굵은 글꼴을 지정 */
+  .cnb{font-family:"EC Noto SC 800","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:800;letter-spacing:0;white-space:nowrap}
   body{font-family:var(--base);color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#fffdfa 0%,var(--bg1) 45%,var(--bg2) 100%);background-attachment:fixed;min-height:100vh;-webkit-text-size-adjust:100%;line-height:1.5}
   .app{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
   h1,h2,p,ul,li{margin:0;padding:0}
@@ -77,8 +78,8 @@
   <details class="tts-note">
     <summary>📖 읽기 전용 한자가 뭐예요?</summary>
     <div class="tts-body">
-      <p>공식 《HSK考试大纲》는 한자를 <b>읽는 한자(<span class="cn">认读字</span>) 3,088자</b>와 <b>써야 하는 한자(<span class="cn">书写字</span>) 1,200자</b>로 나눠요. 이 페이지는 <b>읽을 줄만 알면 되는 1,888자</b>입니다.</p>
-      <p>직접 써야 하는 1,200자는 <a href="write.html" style="color:#9c2a1f;font-weight:800">서사한자(<span class="cn">书写</span>) 쓰기 연습장</a>에서 획순으로 익혀요.</p>
+      <p>공식 《HSK考试大纲》는 한자를 <b>읽는 한자(<span class="cnb">认读字</span>) 3,088자</b>와 <b>써야 하는 한자(<span class="cnb">书写字</span>) 1,200자</b>로 나눠요. 이 페이지는 <b>읽을 줄만 알면 되는 1,888자</b>입니다.</p>
+      <p>직접 써야 하는 1,200자는 <a href="write.html" style="color:#9c2a1f;font-weight:800">서사한자(<span class="cnb">书写</span>) 쓰기 연습장</a>에서 획순으로 익혀요.</p>
       <p><b>🔊</b>를 누르면 그 한자의 발음을 들려줘요. 대표 단어는 지금까지 배운 어휘에서 골랐어요.</p>
     </div>
   </details>
