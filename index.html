@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="EasyChina">
 <meta name="theme-color" content="#fff8f1">
-<meta name="description" content="신HSK 3.0 1~9급 11,000단어 단어장과 읽기 한자 1,888자·서사한자 1,200자 학습 페이지. 아이폰·안드로이드에서 바로 열리는 무료 학습 페이지.">
-<meta property="og:title" content="EasyChina · 신HSK 3.0 학습관">
-<meta property="og:description" content="신HSK 3.0 1~9급 11,000단어 단어장 + 읽기 한자 1,888자 + 서사한자 1,200자 바로가기">
+<meta name="description" content="HSK 3.0 1~9급 11,000단어 단어장과 읽기 한자 1,888자·서사한자 1,200자 학습 페이지. 아이폰·안드로이드에서 바로 열리는 무료 학습 페이지.">
+<meta property="og:title" content="EasyChina · HSK 3.0 학습관">
+<meta property="og:description" content="HSK 3.0 1~9급 11,000단어 단어장 + 읽기 한자 1,888자 + 서사한자 1,200자 바로가기">
 <meta property="og:type" content="website">
-<title>EasyChina · 신HSK 3.0 학습관</title>
+<title>EasyChina · HSK 3.0 학습관</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c0392b'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%B1%89%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -106,18 +106,39 @@
   .meta{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
   .arrow{flex:0 0 auto;color:#c9b4a3;font-size:19px;font-weight:700}
 
-  /* ── 안내 ── */
-  .tip{
-    margin-top:20px;
-    border:1px dashed #e6cdb7;
-    background:#fffdfa;
+  /* ── 카톡 인앱 브라우저 진도 초기화 안내 (2026-12-04 · 안수경 학생 피드백) ── */
+  .kakao{
+    margin-top:16px;
+    background:#fff4e0;
+    border:2px solid #e0a03a;
+    border-left:8px solid #cf7f12;
     border-radius:16px;
-    padding:13px 15px;
-    font-size:12.5px;
-    color:var(--ink-soft);
-    line-height:1.65;
+    padding:15px 16px 15px;
+    box-shadow:0 8px 20px rgba(170,105,15,.14);
   }
-  .tip b{color:var(--ink)}
+  .kakao .kt{
+    display:flex;align-items:center;gap:7px;
+    font-size:17.5px;font-weight:900;color:#7d4200;
+    letter-spacing:-.02em;line-height:1.35;
+  }
+  .kakao .kp{
+    margin-top:9px;font-size:15px;color:#43331f;line-height:1.68;
+  }
+  .kakao .kp b{color:#7d4200;font-weight:900}
+  .kakao .ks{margin-top:11px}
+  .kakao .ks li{
+    position:relative;padding-left:31px;
+    font-size:15px;color:#2b211c;line-height:1.62;
+  }
+  .kakao .ks li + li{margin-top:9px}
+  .kakao .ks .n{
+    position:absolute;left:0;top:1px;
+    width:22px;height:22px;border-radius:50%;
+    background:#cf7f12;color:#fff;
+    font-size:12.5px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .kakao .ks b{color:#7d4200;font-weight:900}
   /* ── Zoom 수업 · 레벨테스트 연결 (2026-11-30) ── */
   .course{
     margin-top:20px;
@@ -171,7 +192,7 @@
   <div class="brand">
     <div class="dot"></div>
     <div>
-      <h1>EasyChina · 신HSK 3.0 학습관</h1>
+      <h1>EasyChina · HSK 3.0 학습관</h1>
       <div class="sub">1급부터 9급까지 11,000단어, 오늘의 단어를 바로 시작해요</div>
     </div>
   </div>
@@ -182,13 +203,23 @@
     <p>이제 모든 예문에 <b>병음</b>과 <b>🔊 듣기 버튼</b>이 있어요. 단어 하나만 읽으면 어색한 발음도 예문으로 들으면 문맥대로 들려요 🎧</p>
   </div>
 
+  <div class="kakao">
+    <div class="kt">⚠️ 카톡에서 바로 열면 진도가 사라져요</div>
+    <p class="kp">카카오톡 안에서 링크를 바로 누르면 <b>외운 단어 진도가 저장되지 않고 처음으로 돌아갈 수</b> 있어요. 아래처럼 <b>한 번만</b> 바꿔 두시면 외운 단어가 그대로 남습니다.</p>
+    <ul class="ks">
+      <li><span class="n">1</span>오른쪽 위 <b>⋮</b>(또는 아래 <b>더보기</b>)를 누르고 <b>‘다른 브라우저로 열기(사파리·크롬)’</b>를 골라 주세요.</li>
+      <li><span class="n">2</span>열린 화면에서 <b>홈 화면에 추가</b> 또는 <b>즐겨찾기</b>로 저장해 주세요. (아이폰 사파리는 아래 <b>공유</b> 단추 → <b>홈 화면에 추가</b>)</li>
+      <li><span class="n">3</span>이제부터는 <b>홈 화면 아이콘·즐겨찾기</b>로 여세요. 외운 단어가 그대로 저장됩니다.</li>
+    </ul>
+  </div>
+
   <div class="sec"><h2>단어장</h2><div class="bar"></div></div>
   <ul class="list">
     <li class="lv-1">
       <a class="card" href="hsk1.html">
         <div class="ico">📘</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 1급 단어장</div>
+          <div class="name">HSK 3.0 1급 단어장</div>
           <div class="meta">300단어 · Day 1~6</div>
         </div>
         <div class="arrow">›</div>
@@ -198,7 +229,7 @@
       <a class="card" href="hsk2.html">
         <div class="ico">📗</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 2급 단어장</div>
+          <div class="name">HSK 3.0 2급 단어장</div>
           <div class="meta">200단어 · Day 1~4</div>
         </div>
         <div class="arrow">›</div>
@@ -208,7 +239,7 @@
       <a class="card" href="hsk3.html">
         <div class="ico">📙</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 3급 단어장</div>
+          <div class="name">HSK 3.0 3급 단어장</div>
           <div class="meta">500단어 · Day 1~10</div>
         </div>
         <div class="arrow">›</div>
@@ -218,7 +249,7 @@
       <a class="card" href="hsk4.html">
         <div class="ico">📕</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 4급 단어장</div>
+          <div class="name">HSK 3.0 4급 단어장</div>
           <div class="meta">1,000단어 · Day 1~40</div>
         </div>
         <div class="arrow">›</div>
@@ -228,7 +259,7 @@
       <a class="card" href="hsk5.html">
         <div class="ico">📓</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 5급 단어장</div>
+          <div class="name">HSK 3.0 5급 단어장</div>
           <div class="meta">1,600단어 · Day 1~64</div>
         </div>
         <div class="arrow">›</div>
@@ -238,7 +269,7 @@
       <a class="card" href="hsk6.html">
         <div class="ico">📔</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 6급 단어장</div>
+          <div class="name">HSK 3.0 6급 단어장</div>
           <div class="meta">1,800단어 · Day 1~72</div>
         </div>
         <div class="arrow">›</div>
@@ -248,7 +279,7 @@
       <a class="card" href="hsk79.html">
         <div class="ico">🏅</div>
         <div class="txt">
-          <div class="name">신HSK 3.0 7~9급 단어장</div>
+          <div class="name">HSK 3.0 7~9급 단어장</div>
           <div class="meta">5,600단어 · Day 1~112</div>
         </div>
         <div class="arrow">›</div>
@@ -279,10 +310,6 @@
       </a>
     </li>
   </ul>
-
-  <div class="tip">
-    📲 <b>카톡에서 열리지 않을 땐</b> 오른쪽 아래 <b>⋯</b> → <b>Safari로 열기</b>를 눌러 주세요.
-  </div>
 
   <div class="course">
     <div class="cap">🎓 중국어를 제대로 배우고 싶다면</div>
