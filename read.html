@@ -9,11 +9,9 @@
 <meta name="theme-color" content="#fff8f1">
 <meta name="description" content="HSK 3.0 읽기 전용 한자 1,888자 — 급수별로 발음·뜻·대표 단어를 훑어보는 페이지.">
 <title>EasyChina · HSK 3.0 읽기 한자 · 1,888자</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;800&amp;display=swap&amp;text=%E4%B9%A6%E5%86%99%E5%AD%97%E8%AE%A4%E8%AF%BB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c0392b'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%B1%89%3C/text%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"EC Noto SC 800";src:url("assets/fonts/NotoSansSC-Bold-subset.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+4E66,U+5199,U+5B57,U+8BA4,U+8BFB}
   :root{
     --bg1:#fff9f2;--bg2:#fbeadb;--card:#fff;--ink:#2b211c;--ink-soft:#6f5d51;
     --line:#efe0d2;--accent:#c0392b;--accent-deep:#9c2a1f;--accent-soft:#fbe4de;
@@ -23,7 +21,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  .cn{font-family:"Noto Sans SC",var(--hanzi);font-weight:800;letter-spacing:0}
+  .cn{font-family:"EC Noto SC 800","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:800;letter-spacing:0}
   body{font-family:var(--base);color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#fffdfa 0%,var(--bg1) 45%,var(--bg2) 100%);background-attachment:fixed;min-height:100vh;-webkit-text-size-adjust:100%;line-height:1.5}
   .app{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
   h1,h2,p,ul,li{margin:0;padding:0}
