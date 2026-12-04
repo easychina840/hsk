@@ -48,7 +48,6 @@
     background:radial-gradient(circle at 32% 28%, #ff8b7e, var(--accent) 62%, var(--accent-deep));
     box-shadow:0 4px 10px rgba(192,57,43,.28)}
   h1{font-size:19px;font-weight:800;letter-spacing:-.02em}
-  @media (max-width:374px){h1{font-size:17.5px}}
   .sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
   .prog{margin-top:10px}
   .prog-bar{height:9px;border-radius:99px;background:#f2e2d5;overflow:hidden}
@@ -178,6 +177,8 @@
     padding:calc(env(safe-area-inset-top,0px) + 6px) 14px calc(env(safe-area-inset-bottom,0px) + 104px);
   }
   h1{font-size:18.5px}
+  /* 좁은 폰(Galaxy 360dp 등)에서 제목이 두 줄로 꺾이지 않도록 */
+  @media (max-width:374px){h1{font-size:17px}}
   .sub{font-size:12px;color:#5a4739;font-weight:700;margin-top:0}
   .brand{gap:8px}
   .dot{width:26px;height:26px;flex:0 0 26px}
