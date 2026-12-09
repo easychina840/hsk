@@ -167,6 +167,60 @@
   .course .cm{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4}
   .course .ca{color:#c9b4a3;font-size:16px;font-weight:700;flex:0 0 auto}
 
+  /* ── 학습관 링크 공유 (2026-12-09) ── */
+  .share{
+    margin-top:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px 14px;box-shadow:var(--shadow);
+  }
+  .share .st{
+    display:flex;align-items:center;gap:7px;
+    font-size:17px;font-weight:900;color:var(--ink);
+    letter-spacing:-.02em;line-height:1.35;
+  }
+  .share .sp{
+    margin-top:7px;font-size:14.5px;color:var(--ink-soft);line-height:1.6;
+  }
+  .share .sb{display:flex;gap:8px;margin-top:12px}
+  .share .sb button{
+    font-family:var(--base);cursor:pointer;
+    border-radius:14px;min-height:50px;
+    font-size:16px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    -webkit-appearance:none;appearance:none;
+  }
+  .share .b-main{
+    flex:1 1 auto;min-width:0;
+    background:linear-gradient(180deg,#d0453a,var(--accent) 55%,var(--accent-deep));
+    color:#fff;border:0;
+    box-shadow:0 6px 16px rgba(192,57,43,.28);
+  }
+  .share .b-main:active{transform:scale(.985);box-shadow:0 3px 8px rgba(192,57,43,.3)}
+  .share .b-sub{
+    flex:0 0 auto;padding:0 16px;
+    background:#fffaf4;color:var(--accent-deep);
+    border:1.5px solid #ecc9bd;
+  }
+  .share .b-sub:active{background:#fdeee8}
+  .share .surl{
+    margin-top:10px;font-size:12.5px;color:#a8968a;
+    line-height:1.5;word-break:break-all;
+    -webkit-user-select:all;user-select:all;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);
+    transform:translate(-50%,14px);
+    max-width:min(88vw,420px);
+    background:#2b211c;color:#fff;
+    font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;
+    padding:12px 18px;border-radius:14px;
+    box-shadow:0 10px 26px rgba(43,33,28,.32);
+    opacity:0;pointer-events:none;z-index:999;
+    transition:opacity .2s ease, transform .2s ease;
+    text-align:center;word-break:keep-all;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   .foot{
     margin-top:22px;
     text-align:center;
@@ -205,6 +259,16 @@
     <p><b>아이폰도 안드로이드도 그냥 눌러서 열면 돼요.</b></p>
     <p>설치할 것도, 회원가입도 없어요. 인터넷만 되면 언제든 다시 열 수 있어요 📚</p>
     <p>이제 모든 예문에 <b>병음</b>과 <b>🔊 듣기 버튼</b>이 있어요. 단어 하나만 읽으면 어색한 발음도 예문으로 들으면 문맥대로 들려요 🎧</p>
+  </div>
+
+  <div class="share">
+    <div class="st">🔗 학습관 링크 공유하기</div>
+    <p class="sp">학생·친구에게 이 학습관 주소를 그대로 보내 주세요. 누르면 카톡·문자로 바로 보낼 수 있어요.</p>
+    <div class="sb">
+      <button type="button" class="b-main" id="shareBtn">🔗 링크 공유하기</button>
+      <button type="button" class="b-sub" id="copyBtn">링크 복사</button>
+    </div>
+    <div class="surl">https://easychina840.github.io/hsk/</div>
   </div>
 
   <div class="kakao">
@@ -350,5 +414,78 @@
   </div>
 
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var SHARE_URL = 'https://easychina840.github.io/hsk/';
+  var SHARE_TITLE = '이지차이나 HSK 3.0 무료 학습관';
+  var shareBtn = document.getElementById('shareBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2800);
+  }
+
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = SHARE_URL;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, SHARE_URL.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(SHARE_URL).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy();
+      });
+    }
+    return Promise.resolve(legacyCopy());
+  }
+
+  function copyAndTell() {
+    return copyLink().then(function (ok) {
+      if (ok) toast('링크가 복사되었어요! 카톡에 붙여넣기 하세요');
+      else toast('복사가 안 되면 위 주소를 길게 눌러 복사해 주세요');
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        try {
+          navigator.share({ title: SHARE_TITLE, url: SHARE_URL }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;   // 취소는 조용히
+            copyAndTell();                                  // 그 밖의 실패는 복사로
+          });
+          return;
+        } catch (e) {}
+      }
+      copyAndTell();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () { copyAndTell(); });
+  }
+})();
+</script>
 </body>
 </html>
