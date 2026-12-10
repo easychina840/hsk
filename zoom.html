@@ -489,10 +489,16 @@
   @media (max-width:359px){
     .dock .btn{font-size:14.5px;padding:14px 6px}
   }
+  /* ── 학습관 홈 버튼 (2026-12-10) ── */
+  .homebtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px;margin:0 0 14px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--accent-deep);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+  .homebtn:active{transform:scale(.97);background:var(--accent-soft,#fbe4de)}
+  .homebtn .arw{font-size:17px;line-height:1;margin-top:-2px}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="homebtn" href="./"><span class="arw" aria-hidden="true">←</span>학습관 홈</a>
+
 
   <!-- 히어로 -->
   <div class="hero">

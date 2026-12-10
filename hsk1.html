@@ -401,10 +401,16 @@
     border-radius:10px;padding:5px 9px;font-size:14px;font-weight:800;color:#5d4a3e;line-height:1.25}
   .hz-i b{font-family:var(--hanzi);font-size:17px;font-weight:600;color:#221913}
   html.hz-off .hz-tip{display:none!important}
+  /* ── 학습관 홈 버튼 (2026-12-10) ── */
+  .homebtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px;margin:0 0 14px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--accent-deep);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+  .homebtn:active{transform:scale(.97);background:var(--accent-soft,#fbe4de)}
+  .homebtn .arw{font-size:17px;line-height:1;margin-top:-2px}
 </style>
 </head>
 <body>
 <div class="app">
+  <a class="homebtn" href="./"><span class="arw" aria-hidden="true">←</span>학습관 홈</a>
+
   <header class="head">
     <div class="brand">
       <span class="dot" aria-hidden="true"></span>

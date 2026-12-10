@@ -63,6 +63,11 @@
   footer.sig b{color:var(--accent-deep);font-weight:900}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#2b211c;color:#fff;font-size:14px;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center;z-index:9}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ── 학습관 홈 버튼 (2026-12-10) ── */
+  .homebtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px;margin:0 0 14px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--accent-deep);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+  .homebtn:active{transform:scale(.97);background:var(--accent-soft,#fbe4de)}
+  .homebtn .arw{font-size:17px;line-height:1;margin-top:-2px}
+  .brand + .homebtn{margin-top:12px}
 </style>
 </head>
 <body>
@@ -74,7 +79,7 @@
       <p class="sub">읽기 전용 한자 1,888자 · 발음 · 뜻 · 대표 단어</p>
     </div>
   </div>
-  <a class="back" href="index.html">← 학습관으로</a>
+  <a class="homebtn" href="./"><span class="arw" aria-hidden="true">←</span>학습관 홈</a>
 
   <details class="tts-note">
     <summary>📖 읽기 전용 한자가 뭐예요?</summary>
