@@ -364,6 +364,65 @@
   }
   .final .cta-top{margin-top:18px}
 
+  /* ── 이 페이지 공유 (2026-12-10) ── */
+  .share{
+    margin-top:30px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 18px 18px;box-shadow:var(--shadow);
+  }
+  .share .st{
+    display:flex;align-items:center;gap:8px;
+    font-size:18px;font-weight:900;color:var(--ink);
+    letter-spacing:-.02em;line-height:1.4;
+  }
+  .share .sp{
+    margin-top:8px;font-size:15px;color:var(--ink-soft);line-height:1.68;
+  }
+  .share .sb{display:flex;gap:9px;margin-top:14px}
+  .share .sb button{
+    font-family:var(--base);cursor:pointer;
+    border-radius:16px;min-height:54px;padding:0 14px;
+    font-size:17px;font-weight:900;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    -webkit-appearance:none;appearance:none;
+  }
+  .share .b-main{
+    flex:1 1 auto;min-width:0;
+    background:linear-gradient(180deg,#d2402f,#c0392b 60%,#a92f22);
+    color:#fff;border:0;
+    box-shadow:0 10px 24px rgba(192,57,43,.30);
+  }
+  .share .b-main:active{transform:scale(.985);box-shadow:0 4px 12px rgba(192,57,43,.32)}
+  .share .b-sub{
+    flex:0 0 auto;padding:0 18px;
+    background:#fffdfa;color:var(--accent-deep);
+    border:1.5px solid #eccfbe;
+  }
+  .share .b-sub:active{background:#fdeee8}
+  .share .surl{
+    margin-top:11px;font-size:13px;color:#9c8a7c;
+    line-height:1.55;word-break:break-all;
+    -webkit-user-select:all;user-select:all;
+  }
+  @media (max-width:359px){
+    .share .sb{flex-direction:column}
+    .share .b-sub{padding:0}
+  }
+  /* 하단 고정 CTA(dock)를 가리지 않게 위쪽에 띄운다 */
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 102px);
+    transform:translate(-50%,14px);
+    max-width:min(88vw,420px);
+    background:#2b211c;color:#fff;
+    font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.01em;
+    padding:13px 18px;border-radius:14px;
+    box-shadow:0 10px 26px rgba(43,33,28,.32);
+    opacity:0;pointer-events:none;z-index:999;
+    transition:opacity .2s ease, transform .2s ease;
+    text-align:center;word-break:keep-all;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   /* ── 푸터 ── */
   .foot{
     margin-top:30px;text-align:center;font-size:12px;color:#a8968a;line-height:1.8;
@@ -733,6 +792,17 @@
     </div>
   </div>
 
+  <!-- 이 페이지 공유 -->
+  <div class="share">
+    <div class="st">🔗 수업 안내 페이지 공유하기</div>
+    <p class="sp">중국어를 배우고 싶어 하는 지인·가족에게 이 안내 페이지를 그대로 보내 주세요. 누르면 카톡·문자로 바로 보낼 수 있어요.</p>
+    <div class="sb">
+      <button type="button" class="b-main" id="shareBtn">🔗 페이지 공유하기</button>
+      <button type="button" class="b-sub" id="copyBtn">링크 복사</button>
+    </div>
+    <div class="surl">https://easychina840.github.io/hsk/zoom.html</div>
+  </div>
+
   <div class="foot">
     <div class="sig">
       <img src="assets/logo.jpg" alt="EasyChina 판다 로고" width="28" height="28">
@@ -742,6 +812,8 @@
     <a href="./">📚 무료 학습관 바로가기</a>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 하단 고정 CTA -->
 <div class="dock">
@@ -791,6 +863,75 @@
       }
     });
   });
+
+  // 이 페이지 공유: 공유 시트 → 실패·미지원이면 링크 복사 + 토스트 안내 (2026-12-10)
+  (function(){
+    var SHARE_URL = 'https://easychina840.github.io/hsk/zoom.html';
+    var SHARE_TITLE = '유지현나라 · 1:1 개인 맞춤 Zoom 중국어 수업 안내';
+    var SHARE_TEXT = '왕기초부터 HSK 3.0 합격·외고 내신까지, 유지현 선생님의 1:1 Zoom 중국어 수업 안내입니다.';
+    var shareBtn = document.getElementById('shareBtn');
+    var copyBtn = document.getElementById('copyBtn');
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+
+    function toast(msg){
+      if(!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+    }
+
+    function legacyCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, SHARE_URL.length); } catch(e){}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyLink(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        return navigator.clipboard.writeText(SHARE_URL).then(function(){ return true; })
+          .catch(function(){ return legacyCopy(); });
+      }
+      return Promise.resolve(legacyCopy());
+    }
+
+    function copyAndTell(){
+      return copyLink().then(function(ok){
+        if(ok) toast('링크가 복사되었어요! 카톡에 붙여넣기 하세요');
+        else toast('복사가 안 되면 위 주소를 길게 눌러 복사해 주세요');
+      });
+    }
+
+    if(shareBtn){
+      shareBtn.addEventListener('click', function(){
+        if(navigator.share){
+          try{
+            navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function(err){
+              if(err && err.name === 'AbortError') return;   // 취소는 조용히
+              copyAndTell();                                  // 그 밖의 실패는 복사로
+            });
+            return;
+          }catch(e){}
+        }
+        copyAndTell();
+      });
+    }
+
+    if(copyBtn){
+      copyBtn.addEventListener('click', function(){ copyAndTell(); });
+    }
+  })();
 </script>
 </body>
 </html>
