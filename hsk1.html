@@ -283,6 +283,13 @@
     display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
     border-radius:16px;padding:11px 12px;box-shadow:0 2px 6px rgba(122,84,55,.04);
   }
+  .row-num{
+    flex:0 0 26px;width:26px;text-align:right;font-variant-numeric:tabular-nums;
+    font-size:12.5px;font-weight:700;color:#b6a294;letter-spacing:-.3px;line-height:1.25;
+    -webkit-user-select:none;user-select:none;
+  }
+  .row.done .row-num{color:#a8bfb1}
+  .row.has-ex .row-num{margin-top:4px}
   .row.done{background:#fbfdfb;border-color:#dcece2}
   .row-main{flex:1;min-width:0}
   .row-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -418,7 +425,7 @@
   .ex-toggle[aria-pressed="false"] b{background:#f1e7dc;color:#8b7666}
   .row.has-ex{flex-wrap:wrap;align-items:flex-start}
   .row.has-ex .mark{margin-top:1px}
-  .row-ex{flex:1 1 100%;margin:9px 0 0;padding:9px 0 1px 48px;border-top:1px dashed var(--line)}
+  .row-ex{flex:1 1 100%;margin:9px 0 0;padding:9px 0 1px 80px;border-top:1px dashed var(--line)}
   .row-ex .ex-top{display:flex;align-items:flex-start;gap:8px}
   .row-ex .ex-zh{flex:1 1 auto;min-width:0;font-family:var(--hanzi);font-size:17.5px;line-height:1.5;color:#2f231b}
   .row-ex .ex-py{font-size:15px;color:#4a3a30;font-weight:700;margin-top:4px;line-height:1.45}
@@ -1490,6 +1497,7 @@
       shown++;
       var exH = exOn ? listExHTML(w) : "";
       html += '<li class="row' + (isK ? " done" : "") + (exH ? " has-ex" : "") + '">' +
+        '<span class="row-num">' + (k + 1) + '</span>' +
         '<button class="spk sm" data-speak="' + esc(w.w) + '" aria-label="' + esc(w.w) + ' 발음 듣기">🔊</button>' +
         '<div class="row-main">' +
           '<div class="row-top">' +
